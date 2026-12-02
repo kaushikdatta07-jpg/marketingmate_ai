@@ -1,108 +1,330 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="MarketingMate AI - Your All-in-One AI Marketing Assistant">
-<title>MarketingMate AI</title>
+<title>MarketingMate AI - All-in-One Marketing Assistant</title>
+<meta name="description" content="MarketingMate AI - Your all-in-one AI marketing assistant for SEO, CPA, social media, email marketing and YouTube.">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#0b1020;color:#f5f6ff;
- font-family:Arial,sans-serif;
+:root {
+  --bg: #0b1020;
+  --panel: #121a2e;
+  --panel2: #18233b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary2: #8b5cf6;
+  --border: #26334e;
+  --green: #22c55e;
 }
-header{
- background:#151c32;padding:17px 20px;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #293451;
- position:sticky;top:0;z-index:10;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:#9877ff}
-.status{font-size:11px;color:#77e7a9}
-.container{max-width:1150px;margin:auto;padding:20px}
-.hero{
- padding:28px;border-radius:17px;
- background:linear-gradient(120deg,#392266,#174b79);
- margin-bottom:25px;
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
 }
-.hero h1{font-size:29px;margin:12px 0}
-.hero p{line-height:1.7;color:#dce2ff}
-.tag{
- background:#59428e;padding:7px 12px;
- border-radius:20px;font-size:11px;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,16,32,.96);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
-h2{font-size:20px}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: white;
 }
-.tool{
- background:#151c32;border:1px solid #293451;
- border-radius:14px;padding:18px;
- cursor:pointer;transition:.2s;
+
+.logo span {
+  color: #818cf8;
 }
-.tool:hover{border-color:#9877ff;transform:translateY(-3px)}
-.tool .emoji{font-size:29px}
-.tool h3{font-size:16px;margin:12px 0 7px}
-.tool p{font-size:12px;color:#9ba8c5;line-height:1.6}
-.workspace{
- background:#151c32;padding:20px;
- border:1px solid #293451;border-radius:15px;
- margin-top:18px;
+
+.header-tag {
+  color: var(--muted);
+  font-size: 12px;
 }
-.hidden{display:none!important}
-label{
- display:block;margin:17px 0 8px;
- font-size:13px;color:#e1e6f7;
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
 }
-input,textarea,select{
- width:100%;padding:13px;
- background:#0b1020;border:1px solid #34415e;
- color:white;border-radius:9px;outline:none;
- font-size:14px;
+
+.hero {
+  text-align: center;
+  padding: 45px 10px 30px;
 }
-textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus,select:focus{
- border-color:#9877ff;
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 43px);
+  margin-bottom: 12px;
 }
-button{
- cursor:pointer;border:0;border-radius:9px;
- padding:13px 18px;font-weight:bold;
+
+.hero h1 span {
+  color: #818cf8;
 }
-.primary{
- width:100%;margin-top:18px;color:white;
- background:linear-gradient(100deg,#8967ff,#397bff);
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
 }
-.primary:active{opacity:.8}
-.back{
- background:#293451;color:white;margin-bottom:15px;
+
+.section-title {
+  font-size: 21px;
+  margin: 20px 0 15px;
 }
-.copy{
- background:#34415e;color:white;margin-top:12px;
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
 }
-.result{
- margin-top:18px;padding:17px;
- background:#0b1020;border:1px solid #34415e;
- border-radius:10px;white-space:pre-wrap;
- overflow-wrap:anywhere;line-height:1.8;
- font-size:14px;
+
+.tool-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
 }
-.info{
- background:#182b3d;border:1px solid #28506b;
- color:#a9d9ff;padding:12px;
- border-radius:9px;font-size:12px;
- line-height:1.6;margin-top:15px;
+
+.tool-card:hover,
+.tool-card.active {
+  border-color: var(--primary);
+  background: var(--panel2);
+  transform: translateY(-2px);
 }
-footer{
- text-align:center;color:#8995ad;
- font-size:12px;padding:30px 10px;
+
+.tool-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
 }
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .container{padding:28px}
+
+.tool-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.tool-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.workspace {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 45px;
+}
+
+.workspace h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.workspace-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: #0b1224;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select option {
+  background: #121a2e;
+  color: white;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.generate-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(100deg, var(--primary), var(--primary2));
+  margin-top: 5px;
+}
+
+.generate-btn:hover {
+  opacity: .9;
+}
+
+.generate-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.result-box {
+  display: none;
+  margin-top: 25px;
+  background: #0b1224;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.result-header h3 {
+  font-size: 17px;
+}
+
+.copy-btn {
+  background: #26334e;
+  color: white;
+  border: 1px solid #405071;
+  border-radius: 7px;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #354564;
+}
+
+#result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.status {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.status.error {
+  display: block;
+  background: #451a1a;
+  color: #fecaca;
+}
+
+.status.success {
+  display: block;
+  background: #123522;
+  color: #bbf7d0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 14px 5%;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .workspace {
+    padding: 17px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tool-card {
+    padding: 14px;
+  }
+
+  .tool-card h3 {
+    font-size: 14px;
+  }
+
+  .tool-card p {
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -110,318 +332,467 @@ footer{
 <body>
 
 <header>
- <div class="logo">🚀 MarketingMate <span>AI</span></div>
- <div class="status">● Starter Version</div>
+  <div class="logo">Marketing<span>Mate AI</span></div>
+  <div class="header-tag">Your AI Marketing Assistant</div>
 </header>
 
 <main class="container">
 
-<!-- HOME PAGE -->
-<section id="home">
+  <section class="hero">
+    <h1>Grow Your Business with <span>AI</span></h1>
+    <p>
+      Create SEO articles, discover keywords, generate marketing strategies,
+      and grow your online business using AI.
+    </p>
+  </section>
 
- <div class="hero">
-  <span class="tag">YOUR AI MARKETING PARTNER</span>
-  <h1>Grow Your Business With AI 🚀</h1>
-  <p>
-   Your all-in-one digital marketing assistant.
-   Create SEO articles, discover keywords,
-   promote CPA offers and grow your YouTube channel.
-  </p>
- </div>
+  <h2 class="section-title">Choose Your AI Tool</h2>
 
- <h2>AI Marketing Tools</h2>
- <p style="color:#9ba8c5;font-size:13px">
- Choose a tool to get started.
- </p>
+  <section class="tools-grid" id="toolsGrid">
 
- <div class="grid">
+    <div class="tool-card active" data-tool="seo" onclick="selectTool('seo')">
+      <div class="tool-icon">📝</div>
+      <h3>SEO Article Generator</h3>
+      <p>Create SEO-friendly articles for Google ranking.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('seo')">
-   <div class="emoji">🔍</div>
-   <h3>SEO Article Generator</h3>
-   <p>Create SEO-friendly website articles.</p>
-  </div>
+    <div class="tool-card" data-tool="keyword" onclick="selectTool('keyword')">
+      <div class="tool-icon">🔍</div>
+      <h3>Keyword Research</h3>
+      <p>Find keyword ideas and search intent.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('keyword')">
-   <div class="emoji">🔑</div>
-   <h3>Keyword Research</h3>
-   <p>Generate keyword ideas for your target market.</p>
-  </div>
+    <div class="tool-card" data-tool="meta" onclick="selectTool('meta')">
+      <div class="tool-icon">🏷️</div>
+      <h3>Meta Generator</h3>
+      <p>Create SEO titles and meta descriptions.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('meta')">
-   <div class="emoji">📝</div>
-   <h3>Meta Generator</h3>
-   <p>Create SEO titles and descriptions.</p>
-  </div>
+    <div class="tool-card" data-tool="cpa" onclick="selectTool('cpa')">
+      <div class="tool-icon">💰</div>
+      <h3>CPA Marketing AI</h3>
+      <p>Build CPA offer promotion strategies.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('cpa')">
-   <div class="emoji">💰</div>
-   <h3>CPA Marketing AI</h3>
-   <p>Create CPA offer promotion strategies.</p>
-  </div>
+    <div class="tool-card" data-tool="social" onclick="selectTool('social')">
+      <div class="tool-icon">📱</div>
+      <h3>Social Media AI</h3>
+      <p>Create social media posts and captions.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('social')">
-   <div class="emoji">📱</div>
-   <h3>Social Media AI</h3>
-   <p>Create Facebook, Instagram and social posts.</p>
-  </div>
+    <div class="tool-card" data-tool="email" onclick="selectTool('email')">
+      <div class="tool-icon">📧</div>
+      <h3>Email Marketing AI</h3>
+      <p>Write professional marketing emails.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('email')">
-   <div class="emoji">✉️</div>
-   <h3>Email Marketing AI</h3>
-   <p>Create professional email campaigns.</p>
-  </div>
+    <div class="tool-card" data-tool="strategy" onclick="selectTool('strategy')">
+      <div class="tool-icon">📈</div>
+      <h3>Marketing Strategy AI</h3>
+      <p>Create a complete marketing growth plan.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('strategy')">
-   <div class="emoji">📊</div>
-   <h3>Marketing Strategy AI</h3>
-   <p>Build your digital marketing growth plan.</p>
-  </div>
+    <div class="tool-card" data-tool="youtube" onclick="selectTool('youtube')">
+      <div class="tool-icon">▶️</div>
+      <h3>YouTube AI</h3>
+      <p>Generate YouTube titles, scripts and descriptions.</p>
+    </div>
 
-  <div class="tool" onclick="openTool('youtube')">
-   <div class="emoji">▶️</div>
-   <h3>YouTube AI</h3>
-   <p>Generate titles, descriptions, tags and scripts.</p>
-  </div>
+  </section>
 
- </div>
-</section>
+  <section class="workspace">
 
-<!-- WORKSPACE -->
-<section id="workspace" class="hidden">
+    <h2 id="toolTitle">SEO Article Generator</h2>
 
- <button class="back" onclick="goHome()">← Back to Dashboard</button>
+    <p class="workspace-description" id="toolDescription">
+      Create high-quality SEO-friendly articles for your website.
+    </p>
 
- <div class="workspace">
+    <div class="form-group">
+      <label for="topic">Topic / Main Keyword</label>
+      <input
+        type="text"
+        id="topic"
+        placeholder="Example: Best work from home jobs in USA"
+        maxlength="500"
+      >
+    </div>
 
-  <h2 id="toolTitle">AI Tool</h2>
+    <div class="form-row">
 
-  <p id="toolDescription"
-   style="color:#9ba8c5;font-size:13px;line-height:1.6">
-  </p>
+      <div class="form-group">
+        <label for="country">Target Country</label>
+        <select id="country">
+          <option value="United States">United States</option>
+        </select>
+      </div>
 
-  <label>Topic / Product / Business</label>
-  <input id="topic"
-   placeholder="Example: Housekeeping Jobs in USA">
+      <div class="form-group">
+        <label for="language">Output Language</label>
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Bangla">Bangla</option>
+        </select>
+      </div>
 
-  <label>Target Country</label>
-  <select id="country">
-   <option value="Worldwide">🌍 Worldwide</option>
-  </select>
+    </div>
 
-  <label>Output Language</label>
-  <select id="language">
-   <option value="English">English</option>
-   <option value="Bangla">বাংলা</option>
-  </select>
+    <div class="form-group" id="youtubeTypeGroup" style="display:none;">
+      <label for="youtubeType">YouTube Content Type</label>
+      <select id="youtubeType">
+        <option value="YouTube Video Title">YouTube Video Title</option>
+        <option value="YouTube Video Script">YouTube Video Script</option>
+        <option value="YouTube Video Description">YouTube Video Description</option>
+        <option value="YouTube Tags">YouTube Tags</option>
+        <option value="YouTube Shorts Script">YouTube Shorts Script</option>
+        <option value="YouTube Video Ideas">YouTube Video Ideas</option>
+        <option value="YouTube Thumbnail Ideas">YouTube Thumbnail Ideas</option>
+      </select>
+    </div>
 
-  <div id="youtubeOptions" class="hidden">
-   <label>YouTube Content Type</label>
-   <select id="youtubeType">
-    <option>YouTube SEO Title</option>
-    <option>YouTube Description</option>
-    <option>YouTube Tags</option>
-    <option>Video Script</option>
-    <option>YouTube Shorts Script</option>
-    <option>Thumbnail Text Ideas</option>
-    <option>Channel Growth Strategy</option>
-    <option>Complete YouTube SEO Package</option>
-   </select>
-  </div>
+    <div class="form-group">
+      <label for="instructions">Additional Instructions (Optional)</label>
+      <textarea
+        id="instructions"
+        placeholder="Enter any additional instructions..."
+      ></textarea>
+    </div>
 
-  <label>Additional Instructions</label>
-  <textarea id="instructions"
-   placeholder="Describe what you want the AI to create..."></textarea>
+    <button class="generate-btn" id="generateBtn" onclick="generate()">
+      ✨ Generate with AI
+    </button>
 
-  <button class="primary" id="generateButton" onclick="generate()">
-   ✨ Generate with AI
-  </button>
+    <div id="status" class="status"></div>
 
-  <div id="resultSection" class="hidden">
+    <div class="result-box" id="resultBox">
+      <div class="result-header">
+        <h3>AI Generated Result</h3>
+        <button class="copy-btn" onclick="copyResult()">📋 Copy</button>
+      </div>
 
-   <h3>Generated Result</h3>
+      <div id="result"></div>
+    </div>
 
-   <div id="result" class="result"></div>
-
-   <button class="copy" onclick="copyResult()">
-    📋 Copy Result
-   </button>
-
-  </div>
-
-  <div class="info">
-   💡 MarketingMate AI Starter: Website interface is ready.
-   Real AI generation will be activated after Gemini API integration.
-  </div>
-
- </div>
-</section>
+  </section>
 
 </main>
 
 <footer>
- © 2026 MarketingMate AI · All Rights Reserved
+  © 2026 MarketingMate AI. All rights reserved.
 </footer>
 
 <script>
-
-// ALL 195 COUNTRIES
 const countries = [
-"Afghanistan","Albania","Algeria","Andorra","Angola",
-"Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
-"Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
-"Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
-"Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria",
-"Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon",
-"Canada","Central African Republic","Chad","Chile","China",
-"Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba",
-"Cyprus","Czechia","Democratic Republic of the Congo","Denmark",
-"Djibouti","Dominica","Dominican Republic","Ecuador","Egypt",
-"El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini",
-"Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia",
-"Germany","Ghana","Greece","Grenada","Guatemala","Guinea",
-"Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland",
-"India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
-"Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati",
-"Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho",
-"Liberia","Libya","Liechtenstein","Lithuania","Luxembourg",
-"Madagascar","Malawi","Malaysia","Maldives","Mali","Malta",
-"Marshall Islands","Mauritania","Mauritius","Mexico",
-"Micronesia","Moldova","Monaco","Mongolia","Montenegro",
-"Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
-"Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
-"North Korea","North Macedonia","Norway","Oman","Pakistan",
-"Palau","Palestine","Panama","Papua New Guinea","Paraguay",
-"Peru","Philippines","Poland","Portugal","Qatar","Romania",
-"Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
-"Saint Vincent and the Grenadines","Samoa","San Marino",
-"Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
-"Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia",
-"Solomon Islands","Somalia","South Africa","South Korea",
-"South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden",
-"Switzerland","Syria","Tajikistan","Tanzania","Thailand",
-"Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia",
-"Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine",
-"United Arab Emirates","United Kingdom","United States",
-"Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela",
-"Vietnam","Yemen","Zambia","Zimbabwe"
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivia",
+"Bosnia and Herzegovina",
+"Botswana",
+"Brazil",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cabo Verde",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Colombia",
+"Comoros",
+"Congo",
+"Costa Rica",
+"Croatia",
+"Cuba",
+"Cyprus",
+"Czechia",
+"Democratic Republic of the Congo",
+"Denmark",
+"Djibouti",
+"Dominica",
+"Dominican Republic",
+"Ecuador",
+"Egypt",
+"El Salvador",
+"Equatorial Guinea",
+"Eritrea",
+"Estonia",
+"Eswatini",
+"Ethiopia",
+"Fiji",
+"Finland",
+"France",
+"Gabon",
+"Gambia",
+"Georgia",
+"Germany",
+"Ghana",
+"Greece",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"Hungary",
+"Iceland",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Ireland",
+"Israel",
+"Italy",
+"Ivory Coast",
+"Jamaica",
+"Japan",
+"Jordan",
+"Kazakhstan",
+"Kenya",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Kyrgyzstan",
+"Laos",
+"Latvia",
+"Lebanon",
+"Lesotho",
+"Liberia",
+"Libya",
+"Liechtenstein",
+"Lithuania",
+"Luxembourg",
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldives",
+"Mali",
+"Malta",
+"Marshall Islands",
+"Mauritania",
+"Mauritius",
+"Mexico",
+"Micronesia",
+"Moldova",
+"Monaco",
+"Mongolia",
+"Montenegro",
+"Morocco",
+"Mozambique",
+"Myanmar",
+"Namibia",
+"Nauru",
+"Nepal",
+"Netherlands",
+"New Zealand",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"North Korea",
+"North Macedonia",
+"Norway",
+"Oman",
+"Pakistan",
+"Palau",
+"Palestine",
+"Panama",
+"Papua New Guinea",
+"Paraguay",
+"Peru",
+"Philippines",
+"Poland",
+"Portugal",
+"Qatar",
+"Romania",
+"Russia",
+"Rwanda",
+"Saint Kitts and Nevis",
+"Saint Lucia",
+"Saint Vincent and the Grenadines",
+"Samoa",
+"San Marino",
+"Sao Tome and Principe",
+"Saudi Arabia",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Slovakia",
+"Slovenia",
+"Solomon Islands",
+"Somalia",
+"South Africa",
+"South Korea",
+"South Sudan",
+"Spain",
+"Sri Lanka",
+"Sudan",
+"Suriname",
+"Sweden",
+"Switzerland",
+"Syria",
+"Taiwan",
+"Tajikistan",
+"Tanzania",
+"Thailand",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trinidad and Tobago",
+"Tunisia",
+"Turkey",
+"Turkmenistan",
+"Tuvalu",
+"Uganda",
+"Ukraine",
+"United Arab Emirates",
+"United Kingdom",
+"United States",
+"Uruguay",
+"Uzbekistan",
+"Vanuatu",
+"Vatican City",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Zambia",
+"Zimbabwe"
 ];
 
-// Populate country dropdown
-const countrySelect = document.getElementById("country");
-
-countries.forEach(function(country){
- const option = document.createElement("option");
- option.value = country;
- option.textContent = country;
- countrySelect.appendChild(option);
-});
-
-// TOOL INFORMATION
 const toolData = {
-
- seo:{
-  title:"SEO Article Generator",
-  description:"Create search-engine-friendly articles for your website."
- },
-
- keyword:{
-  title:"Keyword Research AI",
-  description:"Generate keyword ideas and search-intent suggestions."
- },
-
- meta:{
-  title:"Meta Title & Description",
-  description:"Generate SEO titles and meta descriptions."
- },
-
- cpa:{
-  title:"CPA Marketing Assistant",
-  description:"Create ethical CPA promotion strategies and landing-page content."
- },
-
- social:{
-  title:"Social Media Content AI",
-  description:"Create engaging social media posts and captions."
- },
-
- email:{
-  title:"Email Marketing AI",
-  description:"Write marketing emails and campaign content."
- },
-
- strategy:{
-  title:"Marketing Strategy AI",
-  description:"Build a digital marketing growth plan."
- },
-
- youtube:{
-  title:"YouTube AI Assistant",
-  description:"Generate YouTube SEO titles, descriptions, tags, video scripts, Shorts scripts and channel growth ideas."
- }
-
+  seo: {
+    title: "SEO Article Generator",
+    description: "Create high-quality SEO-friendly articles for your website."
+  },
+  keyword: {
+    title: "Keyword Research",
+    description: "Discover keyword ideas, search intent and content opportunities."
+  },
+  meta: {
+    title: "Meta Generator",
+    description: "Generate SEO titles, meta descriptions and relevant tags."
+  },
+  cpa: {
+    title: "CPA Marketing AI",
+    description: "Create strategies to promote CPA offers and improve conversions."
+  },
+  social: {
+    title: "Social Media AI",
+    description: "Generate engaging social media content for your audience."
+  },
+  email: {
+    title: "Email Marketing AI",
+    description: "Create professional email marketing campaigns."
+  },
+  strategy: {
+    title: "Marketing Strategy AI",
+    description: "Build a practical digital marketing strategy for your business."
+  },
+  youtube: {
+    title: "YouTube AI",
+    description: "Create YouTube titles, scripts, descriptions and content ideas."
+  }
 };
 
 let selectedTool = "seo";
 
-// OPEN TOOL
-function openTool(id){
+const countrySelect = document.getElementById("country");
 
- selectedTool = id;
+countries.forEach(country => {
+  const option = document.createElement("option");
+  option.value = country;
+  option.textContent = country;
+  countrySelect.appendChild(option);
+});
 
- document.getElementById("home").classList.add("hidden");
- document.getElementById("workspace").classList.remove("hidden");
+countrySelect.value = "United States";
 
- document.getElementById("toolTitle").textContent =
- toolData[id].title;
+function selectTool(tool) {
+  if (!toolData[tool]) return;
 
- document.getElementById("toolDescription").textContent =
- toolData[id].description;
+  selectedTool = tool;
 
- document.getElementById("resultSection").classList.add("hidden");
+  document.querySelectorAll(".tool-card").forEach(card => {
+    card.classList.toggle("active", card.dataset.tool === tool);
+  });
 
- document.getElementById("youtubeOptions")
- .classList.toggle("hidden",id !== "youtube");
+  document.getElementById("toolTitle").textContent =
+    toolData[tool].title;
 
- document.getElementById("topic").value = "";
- document.getElementById("instructions").value = "";
+  document.getElementById("toolDescription").textContent =
+    toolData[tool].description;
 
- window.scrollTo(0,0);
+  document.getElementById("youtubeTypeGroup").style.display =
+    tool === "youtube" ? "block" : "none";
+
+  document.getElementById("resultBox").style.display = "none";
+  hideStatus();
+
+  document.getElementById("topic").focus();
 }
 
-// BACK TO HOME
-function goHome(){
-
- document.getElementById("home").classList.remove("hidden");
-
- document.getElementById("workspace").classList.add("hidden");
-
- window.scrollTo(0,0);
+function showStatus(message, type) {
+  const status = document.getElementById("status");
+  status.textContent = message;
+  status.className = "status " + type;
 }
 
-// GENERATE - PLACEHOLDER UNTIL API CONNECTED
+function hideStatus() {
+  const status = document.getElementById("status");
+  status.textContent = "";
+  status.className = "status";
+}
+
 async function generate() {
-
   const topic = document.getElementById("topic").value.trim();
   const country = document.getElementById("country").value;
   const language = document.getElementById("language").value;
-  const instructions = document.getElementById("instructions").value;
-  const button = document.getElementById("generateButton");
-  const resultSection = document.getElementById("resultSection");
-  const resultBox = document.getElementById("result");
+  const instructions = document.getElementById("instructions").value.trim();
+  const youtubeType = document.getElementById("youtubeType").value;
 
   if (!topic) {
-    alert("Please enter a topic!");
+    showStatus("Please enter a topic or main keyword.", "error");
+    document.getElementById("topic").focus();
     return;
   }
 
+  if (topic.length > 500) {
+    showStatus("Topic must be 500 characters or less.", "error");
+    return;
+  }
+
+  const button = document.getElementById("generateBtn");
+
   button.disabled = true;
-  button.textContent = "⏳ AI is thinking...";
-  resultSection.classList.remove("hidden");
-  resultBox.textContent = "MarketingMate AI is generating your content...";
+  button.textContent = "⏳ Generating...";
+  hideStatus();
+
+  document.getElementById("resultBox").style.display = "none";
 
   try {
-
     const response = await fetch("/.netlify/functions/generate", {
       method: "POST",
       headers: {
@@ -433,68 +804,71 @@ async function generate() {
         country: country,
         language: language,
         instructions: instructions,
-        youtubeType: selectedTool === "youtube"
-          ? document.getElementById("youtubeType").value
-          : ""
+        youtubeType: youtubeType
       })
     });
 
-    const data = await response.json();
+    let data;
 
-    if (!response.ok) {
-      throw new Error(data.error || "AI generation failed.");
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error("Server returned an invalid response. Please try again.");
     }
 
-    resultBox.textContent = data.output;
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong. Please try again.");
+    }
 
-  } catch (error) {
+    if (!data.output) {
+      throw new Error("AI did not return any content. Please try again.");
+    }
 
-    resultBox.textContent =
-      "Error: " + error.message +
-      "\n\nPlease check your Netlify deployment and API settings.";
+    document.getElementById("result").textContent = data.output;
+    document.getElementById("resultBox").style.display = "block";
 
-  } finally {
+    showStatus("Your content has been generated successfully!", "success");
 
-    button.disabled = false;
-    button.textContent = "✨ Generate with AI";
-
-    resultSection.scrollIntoView({
-      behavior: "smooth"
+    document.getElementById("resultBox").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
 
+  } catch (error) {
+    showStatus(error.message || "Unable to generate content. Please try again.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "✨ Generate with AI";
   }
 }
 
-// COPY RESULT
-function copyResult(){
+async function copyResult() {
+  const result = document.getElementById("result").textContent;
 
- const text = document.getElementById("result").textContent;
-
- if(navigator.clipboard && window.isSecureContext){
-
-  navigator.clipboard.writeText(text)
-  .then(()=>alert("Copied successfully!"))
-  .catch(()=>alert("Please copy the text manually."));
-
- }else{
-
-  const area = document.createElement("textarea");
-  area.value = text;
-  document.body.appendChild(area);
-  area.select();
-
-  try{
-   document.execCommand("copy");
-   alert("Copied successfully!");
-  }catch(error){
-   alert("Please copy manually.");
+  if (!result) {
+    showStatus("There is no result to copy.", "error");
+    return;
   }
 
-  area.remove();
- }
+  try {
+    await navigator.clipboard.writeText(result);
+    showStatus("Result copied successfully!", "success");
+  } catch (error) {
+    const textArea = document.createElement("textarea");
+    textArea.value = result;
+    document.body.appendChild(textArea);
+    textArea.select();
 
+    try {
+      document.execCommand("copy");
+      showStatus("Result copied successfully!", "success");
+    } catch (copyError) {
+      showStatus("Copy failed. Please select and copy the text manually.", "error");
+    }
+
+    textArea.remove();
+  }
 }
-
 </script>
 
 </body>

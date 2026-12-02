@@ -400,51 +400,69 @@ function goHome(){
 }
 
 // GENERATE - PLACEHOLDER UNTIL API CONNECTED
-function generate(){
+async function generate() {
 
- const topic =
- document.getElementById("topic").value.trim();
+  const topic = document.getElementById("topic").value.trim();
+  const country = document.getElementById("country").value;
+  const language = document.getElementById("language").value;
+  const instructions = document.getElementById("instructions").value;
+  const button = document.getElementById("generateButton");
+  const resultSection = document.getElementById("resultSection");
+  const resultBox = document.getElementById("result");
 
- if(!topic){
-  alert("Please enter a topic or business name!");
-  return;
- }
+  if (!topic) {
+    alert("Please enter a topic!");
+    return;
+  }
 
- const country =
- document.getElementById("country").value;
+  button.disabled = true;
+  button.textContent = "⏳ AI is thinking...";
+  resultSection.classList.remove("hidden");
+  resultBox.textContent = "MarketingMate AI is generating your content...";
 
- const language =
- document.getElementById("language").value;
+  try {
 
- const instructions =
- document.getElementById("instructions").value;
+    const response = await fetch("/.netlify/functions/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        tool: selectedTool,
+        topic: topic,
+        country: country,
+        language: language,
+        instructions: instructions,
+        youtubeType: selectedTool === "youtube"
+          ? document.getElementById("youtubeType").value
+          : ""
+      })
+    });
 
- let youtubeType = "";
+    const data = await response.json();
 
- if(selectedTool === "youtube"){
-  youtubeType =
-  document.getElementById("youtubeType").value;
- }
+    if (!response.ok) {
+      throw new Error(data.error || "AI generation failed.");
+    }
 
- const output =
- "MARKETINGMATE AI - REQUEST SUMMARY\n\n"+
- "Tool: "+toolData[selectedTool].title+
- "\nTopic: "+topic+
- "\nTarget Country: "+country+
- "\nLanguage: "+language+
- (youtubeType ? "\nYouTube Content: "+youtubeType : "")+
- "\nInstructions: "+instructions+
- "\n\nAI ENGINE STATUS: NOT CONNECTED\n\n"+
- "Your website is working. Real AI content generation "+
- "will be activated after Gemini API integration in Step 2.";
+    resultBox.textContent = data.output;
 
- document.getElementById("result").textContent = output;
+  } catch (error) {
 
- document.getElementById("resultSection").classList.remove("hidden");
+    resultBox.textContent =
+      "Error: " + error.message +
+      "\n\nPlease check your Netlify deployment and API settings.";
 
- document.getElementById("resultSection")
- .scrollIntoView({behavior:"smooth"});
+  } finally {
 
+    button.disabled = false;
+    button.textContent = "✨ Generate with AI";
+
+    resultSection.scrollIntoView({
+      behavior: "smooth"
+    });
+
+  }
 }
 
 // COPY RESULT

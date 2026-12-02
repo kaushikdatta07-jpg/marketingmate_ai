@@ -1,0 +1,76 @@
+desc:"Create SEO titles and meta descriptions."
+ },
+ cpa:{
+  title:"CPA Marketing Assistant",
+  desc:"Create ethical CPA offer promotion plans."
+ },
+ social:{
+  title:"Social Media Content",
+  desc:"Create engaging posts for your social platforms."
+ },
+ email:{
+  title:"Email Marketing AI",
+  desc:"Create professional marketing emails."
+ },
+ strategy:{
+  title:"Marketing Strategy AI",
+  desc:"Create a digital marketing action plan."
+ }
+};
+
+let currentTool="seo";
+
+function showHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("workspace").classList.add("hidden");
+ document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+}
+
+function openTool(id){
+ currentTool=id;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("workspace").classList.remove("hidden");
+ document.getElementById("toolTitle").textContent=tools[id].title;
+ document.getElementById("toolDesc").textContent=tools[id].desc;
+ document.getElementById("resultArea").classList.add("hidden");
+ document.getElementById("topic").focus();
+}
+
+function generate(){
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){
+  alert("Please enter a topic or business name.");
+  return;
+ }
+ const country=document.getElementById("country").value;
+ const language=document.getElementById("language").value;
+ const instructions=document.getElementById("instructions").value;
+
+ const request =
+ "Tool: "+tools[currentTool].title+
+ "\nTopic: "+topic+
+ "\nTarget Country: "+country+
+ "\nLanguage: "+language+
+ "\nInstructions: "+instructions;
+
+ document.getElementById("output").textContent=
+ "Your AI tool interface is ready!\n\n"+
+ "Your request:\n"+request+
+ "\n\nAI CONNECTION PENDING\n\n"+
+ "The Gemini API will be connected in Step 2. "+
+ "After that, this button will generate real AI responses.";
+
+ document.getElementById("resultArea").classList.remove("hidden");
+}
+
+function copyOutput(){
+ const text=document.getElementById("output").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
+ }else{
+  alert("Please select and copy the output manually.");
+ }
+}
+</script>
+</body>
+</html>

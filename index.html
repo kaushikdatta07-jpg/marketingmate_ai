@@ -1,76 +1,483 @@
-desc:"Create SEO titles and meta descriptions."
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="MarketingMate AI - Your All-in-One AI Marketing Assistant">
+<title>MarketingMate AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:#f5f6ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151c32;padding:17px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #293451;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#9877ff}
+.status{font-size:11px;color:#77e7a9}
+.container{max-width:1150px;margin:auto;padding:20px}
+.hero{
+ padding:28px;border-radius:17px;
+ background:linear-gradient(120deg,#392266,#174b79);
+ margin-bottom:25px;
+}
+.hero h1{font-size:29px;margin:12px 0}
+.hero p{line-height:1.7;color:#dce2ff}
+.tag{
+ background:#59428e;padding:7px 12px;
+ border-radius:20px;font-size:11px;
+}
+h2{font-size:20px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.tool{
+ background:#151c32;border:1px solid #293451;
+ border-radius:14px;padding:18px;
+ cursor:pointer;transition:.2s;
+}
+.tool:hover{border-color:#9877ff;transform:translateY(-3px)}
+.tool .emoji{font-size:29px}
+.tool h3{font-size:16px;margin:12px 0 7px}
+.tool p{font-size:12px;color:#9ba8c5;line-height:1.6}
+.workspace{
+ background:#151c32;padding:20px;
+ border:1px solid #293451;border-radius:15px;
+ margin-top:18px;
+}
+.hidden{display:none!important}
+label{
+ display:block;margin:17px 0 8px;
+ font-size:13px;color:#e1e6f7;
+}
+input,textarea,select{
+ width:100%;padding:13px;
+ background:#0b1020;border:1px solid #34415e;
+ color:white;border-radius:9px;outline:none;
+ font-size:14px;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+ border-color:#9877ff;
+}
+button{
+ cursor:pointer;border:0;border-radius:9px;
+ padding:13px 18px;font-weight:bold;
+}
+.primary{
+ width:100%;margin-top:18px;color:white;
+ background:linear-gradient(100deg,#8967ff,#397bff);
+}
+.primary:active{opacity:.8}
+.back{
+ background:#293451;color:white;margin-bottom:15px;
+}
+.copy{
+ background:#34415e;color:white;margin-top:12px;
+}
+.result{
+ margin-top:18px;padding:17px;
+ background:#0b1020;border:1px solid #34415e;
+ border-radius:10px;white-space:pre-wrap;
+ overflow-wrap:anywhere;line-height:1.8;
+ font-size:14px;
+}
+.info{
+ background:#182b3d;border:1px solid #28506b;
+ color:#a9d9ff;padding:12px;
+ border-radius:9px;font-size:12px;
+ line-height:1.6;margin-top:15px;
+}
+footer{
+ text-align:center;color:#8995ad;
+ font-size:12px;padding:30px 10px;
+}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .container{padding:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🚀 MarketingMate <span>AI</span></div>
+ <div class="status">● Starter Version</div>
+</header>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+<section id="home">
+
+ <div class="hero">
+  <span class="tag">YOUR AI MARKETING PARTNER</span>
+  <h1>Grow Your Business With AI 🚀</h1>
+  <p>
+   Your all-in-one digital marketing assistant.
+   Create SEO articles, discover keywords,
+   promote CPA offers and grow your YouTube channel.
+  </p>
+ </div>
+
+ <h2>AI Marketing Tools</h2>
+ <p style="color:#9ba8c5;font-size:13px">
+ Choose a tool to get started.
+ </p>
+
+ <div class="grid">
+
+  <div class="tool" onclick="openTool('seo')">
+   <div class="emoji">🔍</div>
+   <h3>SEO Article Generator</h3>
+   <p>Create SEO-friendly website articles.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('keyword')">
+   <div class="emoji">🔑</div>
+   <h3>Keyword Research</h3>
+   <p>Generate keyword ideas for your target market.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('meta')">
+   <div class="emoji">📝</div>
+   <h3>Meta Generator</h3>
+   <p>Create SEO titles and descriptions.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('cpa')">
+   <div class="emoji">💰</div>
+   <h3>CPA Marketing AI</h3>
+   <p>Create CPA offer promotion strategies.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('social')">
+   <div class="emoji">📱</div>
+   <h3>Social Media AI</h3>
+   <p>Create Facebook, Instagram and social posts.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('email')">
+   <div class="emoji">✉️</div>
+   <h3>Email Marketing AI</h3>
+   <p>Create professional email campaigns.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('strategy')">
+   <div class="emoji">📊</div>
+   <h3>Marketing Strategy AI</h3>
+   <p>Build your digital marketing growth plan.</p>
+  </div>
+
+  <div class="tool" onclick="openTool('youtube')">
+   <div class="emoji">▶️</div>
+   <h3>YouTube AI</h3>
+   <p>Generate titles, descriptions, tags and scripts.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspace" class="hidden">
+
+ <button class="back" onclick="goHome()">← Back to Dashboard</button>
+
+ <div class="workspace">
+
+  <h2 id="toolTitle">AI Tool</h2>
+
+  <p id="toolDescription"
+   style="color:#9ba8c5;font-size:13px;line-height:1.6">
+  </p>
+
+  <label>Topic / Product / Business</label>
+  <input id="topic"
+   placeholder="Example: Housekeeping Jobs in USA">
+
+  <label>Target Country</label>
+  <select id="country">
+   <option value="Worldwide">🌍 Worldwide</option>
+  </select>
+
+  <label>Output Language</label>
+  <select id="language">
+   <option value="English">English</option>
+   <option value="Bangla">বাংলা</option>
+  </select>
+
+  <div id="youtubeOptions" class="hidden">
+   <label>YouTube Content Type</label>
+   <select id="youtubeType">
+    <option>YouTube SEO Title</option>
+    <option>YouTube Description</option>
+    <option>YouTube Tags</option>
+    <option>Video Script</option>
+    <option>YouTube Shorts Script</option>
+    <option>Thumbnail Text Ideas</option>
+    <option>Channel Growth Strategy</option>
+    <option>Complete YouTube SEO Package</option>
+   </select>
+  </div>
+
+  <label>Additional Instructions</label>
+  <textarea id="instructions"
+   placeholder="Describe what you want the AI to create..."></textarea>
+
+  <button class="primary" id="generateButton" onclick="generate()">
+   ✨ Generate with AI
+  </button>
+
+  <div id="resultSection" class="hidden">
+
+   <h3>Generated Result</h3>
+
+   <div id="result" class="result"></div>
+
+   <button class="copy" onclick="copyResult()">
+    📋 Copy Result
+   </button>
+
+  </div>
+
+  <div class="info">
+   💡 MarketingMate AI Starter: Website interface is ready.
+   Real AI generation will be activated after Gemini API integration.
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ © 2026 MarketingMate AI · All Rights Reserved
+</footer>
+
+<script>
+
+// ALL 195 COUNTRIES
+const countries = [
+"Afghanistan","Albania","Algeria","Andorra","Angola",
+"Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
+"Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+"Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+"Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria",
+"Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon",
+"Canada","Central African Republic","Chad","Chile","China",
+"Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba",
+"Cyprus","Czechia","Democratic Republic of the Congo","Denmark",
+"Djibouti","Dominica","Dominican Republic","Ecuador","Egypt",
+"El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini",
+"Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia",
+"Germany","Ghana","Greece","Grenada","Guatemala","Guinea",
+"Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland",
+"India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
+"Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati",
+"Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho",
+"Liberia","Libya","Liechtenstein","Lithuania","Luxembourg",
+"Madagascar","Malawi","Malaysia","Maldives","Mali","Malta",
+"Marshall Islands","Mauritania","Mauritius","Mexico",
+"Micronesia","Moldova","Monaco","Mongolia","Montenegro",
+"Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
+"Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
+"North Korea","North Macedonia","Norway","Oman","Pakistan",
+"Palau","Palestine","Panama","Papua New Guinea","Paraguay",
+"Peru","Philippines","Poland","Portugal","Qatar","Romania",
+"Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+"Saint Vincent and the Grenadines","Samoa","San Marino",
+"Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
+"Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia",
+"Solomon Islands","Somalia","South Africa","South Korea",
+"South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden",
+"Switzerland","Syria","Tajikistan","Tanzania","Thailand",
+"Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia",
+"Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine",
+"United Arab Emirates","United Kingdom","United States",
+"Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela",
+"Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+// Populate country dropdown
+const countrySelect = document.getElementById("country");
+
+countries.forEach(function(country){
+ const option = document.createElement("option");
+ option.value = country;
+ option.textContent = country;
+ countrySelect.appendChild(option);
+});
+
+// TOOL INFORMATION
+const toolData = {
+
+ seo:{
+  title:"SEO Article Generator",
+  description:"Create search-engine-friendly articles for your website."
  },
+
+ keyword:{
+  title:"Keyword Research AI",
+  description:"Generate keyword ideas and search-intent suggestions."
+ },
+
+ meta:{
+  title:"Meta Title & Description",
+  description:"Generate SEO titles and meta descriptions."
+ },
+
  cpa:{
   title:"CPA Marketing Assistant",
-  desc:"Create ethical CPA offer promotion plans."
+  description:"Create ethical CPA promotion strategies and landing-page content."
  },
+
  social:{
-  title:"Social Media Content",
-  desc:"Create engaging posts for your social platforms."
+  title:"Social Media Content AI",
+  description:"Create engaging social media posts and captions."
  },
+
  email:{
   title:"Email Marketing AI",
-  desc:"Create professional marketing emails."
+  description:"Write marketing emails and campaign content."
  },
+
  strategy:{
   title:"Marketing Strategy AI",
-  desc:"Create a digital marketing action plan."
+  description:"Build a digital marketing growth plan."
+ },
+
+ youtube:{
+  title:"YouTube AI Assistant",
+  description:"Generate YouTube SEO titles, descriptions, tags, video scripts, Shorts scripts and channel growth ideas."
  }
+
 };
 
-let currentTool="seo";
+let selectedTool = "seo";
 
-function showHome(){
- document.getElementById("home").classList.remove("hidden");
- document.getElementById("workspace").classList.add("hidden");
- document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
-}
-
+// OPEN TOOL
 function openTool(id){
- currentTool=id;
+
+ selectedTool = id;
+
  document.getElementById("home").classList.add("hidden");
  document.getElementById("workspace").classList.remove("hidden");
- document.getElementById("toolTitle").textContent=tools[id].title;
- document.getElementById("toolDesc").textContent=tools[id].desc;
- document.getElementById("resultArea").classList.add("hidden");
- document.getElementById("topic").focus();
+
+ document.getElementById("toolTitle").textContent =
+ toolData[id].title;
+
+ document.getElementById("toolDescription").textContent =
+ toolData[id].description;
+
+ document.getElementById("resultSection").classList.add("hidden");
+
+ document.getElementById("youtubeOptions")
+ .classList.toggle("hidden",id !== "youtube");
+
+ document.getElementById("topic").value = "";
+ document.getElementById("instructions").value = "";
+
+ window.scrollTo(0,0);
 }
 
+// BACK TO HOME
+function goHome(){
+
+ document.getElementById("home").classList.remove("hidden");
+
+ document.getElementById("workspace").classList.add("hidden");
+
+ window.scrollTo(0,0);
+}
+
+// GENERATE - PLACEHOLDER UNTIL API CONNECTED
 function generate(){
- const topic=document.getElementById("topic").value.trim();
+
+ const topic =
+ document.getElementById("topic").value.trim();
+
  if(!topic){
-  alert("Please enter a topic or business name.");
+  alert("Please enter a topic or business name!");
   return;
  }
- const country=document.getElementById("country").value;
- const language=document.getElementById("language").value;
- const instructions=document.getElementById("instructions").value;
 
- const request =
- "Tool: "+tools[currentTool].title+
+ const country =
+ document.getElementById("country").value;
+
+ const language =
+ document.getElementById("language").value;
+
+ const instructions =
+ document.getElementById("instructions").value;
+
+ let youtubeType = "";
+
+ if(selectedTool === "youtube"){
+  youtubeType =
+  document.getElementById("youtubeType").value;
+ }
+
+ const output =
+ "MARKETINGMATE AI - REQUEST SUMMARY\n\n"+
+ "Tool: "+toolData[selectedTool].title+
  "\nTopic: "+topic+
  "\nTarget Country: "+country+
  "\nLanguage: "+language+
- "\nInstructions: "+instructions;
+ (youtubeType ? "\nYouTube Content: "+youtubeType : "")+
+ "\nInstructions: "+instructions+
+ "\n\nAI ENGINE STATUS: NOT CONNECTED\n\n"+
+ "Your website is working. Real AI content generation "+
+ "will be activated after Gemini API integration in Step 2.";
 
- document.getElementById("output").textContent=
- "Your AI tool interface is ready!\n\n"+
- "Your request:\n"+request+
- "\n\nAI CONNECTION PENDING\n\n"+
- "The Gemini API will be connected in Step 2. "+
- "After that, this button will generate real AI responses.";
+ document.getElementById("result").textContent = output;
 
- document.getElementById("resultArea").classList.remove("hidden");
+ document.getElementById("resultSection").classList.remove("hidden");
+
+ document.getElementById("resultSection")
+ .scrollIntoView({behavior:"smooth"});
+
 }
 
-function copyOutput(){
- const text=document.getElementById("output").textContent;
- if(navigator.clipboard){
-  navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
+// COPY RESULT
+function copyResult(){
+
+ const text = document.getElementById("result").textContent;
+
+ if(navigator.clipboard && window.isSecureContext){
+
+  navigator.clipboard.writeText(text)
+  .then(()=>alert("Copied successfully!"))
+  .catch(()=>alert("Please copy the text manually."));
+
  }else{
-  alert("Please select and copy the output manually.");
+
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+
+  try{
+   document.execCommand("copy");
+   alert("Copied successfully!");
+  }catch(error){
+   alert("Please copy manually.");
+  }
+
+  area.remove();
  }
+
 }
+
 </script>
+
 </body>
 </html>
